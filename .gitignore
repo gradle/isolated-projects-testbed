@@ -19,3 +19,6 @@ local.properties
 gradle-user-home
 profile-out*
 /run.sh
+
+# Heap dumps from daemons that ran out of memory
+*.hprof
