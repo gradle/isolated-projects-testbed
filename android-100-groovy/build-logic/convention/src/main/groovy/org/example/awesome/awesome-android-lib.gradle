@@ -13,6 +13,7 @@ plugins {
 extensions.getByType(LibraryExtension).with {
     namespace = "com.awesome." + AwesomeProjectUtils.asProjectNameToNamespace(project.name)
     compileSdk = 37
+    compileSdkMinor = 2
     defaultConfig {
         minSdk = 24
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -32,6 +33,10 @@ extensions.getByType(LibraryExtension).with {
     }
     buildFeatures {
         compose = true
+    }
+    lint {
+        // Lint runs on the daemon JVM unless it gets its own toolchain
+        toolchain.languageVersion.set(JavaLanguageVersion.of(AwesomeToolchains.javaToolchainVersion))
     }
 }
 
