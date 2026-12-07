@@ -1,4 +1,4 @@
-# Requires Gradle Profiler v0.24.0 or later
+# Requires Gradle Profiler v0.26.0 or later
 # https://github.com/gradle/gradle-profiler/releases
 
 # This is a set of parameters that allows re-using this scenario file for other setups
@@ -79,8 +79,8 @@ base_build_scenario = ${base_parameters} {
 }
 
 base_scenario = ${base_parameters} {
-  android-studio-sync {
-    studio-jvm-args = ["-Xms8g", "-Xmx8g"]
+  studio-sync {
+    ide-jvm-args = ["-Xms8g", "-Xmx8g"]
     idea-properties = [
       "gradle.tooling.models.parallel.fetch=true" // This does not enable parallel fetch, only allows it
     ]
@@ -134,7 +134,7 @@ mode_cc {
     "org.gradle.configuration-cache.parallel" = "false"
     "org.gradle.parallel" = "false"
     "org.gradle.configureondemand" = "false"
-    "org.gradle.unsafe.isolated-projects" = "false"
+    "org.gradle.isolated-projects" = "false"
   }
 }
 # Parallel CC: Configuration Cache with Parallel Store
@@ -144,7 +144,7 @@ mode_pcc {
     "org.gradle.configuration-cache.parallel" = "true"
     "org.gradle.parallel" = "false"
     "org.gradle.configureondemand" = "false"
-    "org.gradle.unsafe.isolated-projects" = "false"
+    "org.gradle.isolated-projects" = "false"
   }
 }
 # Parallel CC and Parallel Execution (--parallel)
@@ -154,7 +154,7 @@ mode_pcc_par {
     "org.gradle.configuration-cache.parallel" = "true"
     "org.gradle.parallel" = "true"
     "org.gradle.configureondemand" = "false"
-    "org.gradle.unsafe.isolated-projects" = "false"
+    "org.gradle.isolated-projects" = "false"
   }
 }
 # Parallel CC and Parallel Execution (--parallel) and Configure-on-Demand
@@ -164,13 +164,13 @@ mode_pcc_par_cod {
     "org.gradle.configuration-cache.parallel" = "true"
     "org.gradle.parallel" = "true"
     "org.gradle.configureondemand" = "true"
-    "org.gradle.unsafe.isolated-projects" = "false"
+    "org.gradle.isolated-projects" = "false"
   }
 }
 # Parallel IP: Isolated Projects with parallel project configuration
 mode_ip {
   system-properties {
-    "org.gradle.unsafe.isolated-projects" = "true"
+    "org.gradle.isolated-projects" = "true"
   }
   jvm-args = ${base_jvm_args} [
     "-Dorg.gradle.internal.isolated-projects.parallel=true"
@@ -180,7 +180,7 @@ mode_ip {
 # Incremental IP: Parallel IP with incremental project configuration
 mode_iip {
   system-properties {
-    "org.gradle.unsafe.isolated-projects" = "true"
+    "org.gradle.isolated-projects" = "true"
   }
   jvm-args = ${base_jvm_args} [
     "-Dorg.gradle.internal.isolated-projects.parallel=true"

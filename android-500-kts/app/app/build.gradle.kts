@@ -25,6 +25,8 @@ dependencies {
     
     ksp(libs.hilt.compiler.androidx)
     ksp(libs.hilt.compiler)
+    // Hilt's own kotlin-metadata-jvm can lag behind Kotlin, so match the catalog's Kotlin version
+    ksp(libs.kotlin.jvm.metadata)
     kspTest(libs.hilt.compiler)
     kspAndroidTest(libs.hilt.compiler)
     testImplementation(libs.hilt.android.testing)

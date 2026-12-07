@@ -12,6 +12,7 @@ plugins {
 extensions.getByType(com.android.build.api.dsl.ApplicationExtension).with {
     namespace = "com.awesome." + AwesomeProjectUtils.asProjectNameToNamespace(project.name)
     compileSdk = 37
+    compileSdkMinor = 2
     defaultConfig {
         applicationId = "com.awesome." + AwesomeProjectUtils.asProjectNameToNamespace(project.name)
         minSdk = 24
@@ -31,6 +32,10 @@ extensions.getByType(com.android.build.api.dsl.ApplicationExtension).with {
     }
     buildFeatures {
         compose = true
+    }
+    lint {
+        // Lint runs on the daemon JVM unless it gets its own toolchain
+        toolchain.languageVersion.set(JavaLanguageVersion.of(AwesomeToolchains.javaToolchainVersion))
     }
 }
 
